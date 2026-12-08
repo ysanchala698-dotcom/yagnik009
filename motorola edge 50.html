@@ -15,16 +15,13 @@
       --accent: #52745f;
       --accent-dark: #365541;
     }
-
     * { box-sizing: border-box; }
-
     body {
       margin: 0;
       color: var(--ink);
       background: var(--wash);
       font-family: Arial, "Segoe UI", sans-serif;
     }
-
     header {
       min-height: 70px;
       display: flex;
@@ -34,27 +31,22 @@
       background: var(--paper);
       border-bottom: 1px solid var(--line);
     }
-
     .brand {
       color: var(--ink);
       font-size: 1.1rem;
       font-weight: 800;
       text-decoration: none;
     }
-
     .back-link {
       color: var(--muted);
       font-size: .9rem;
       text-decoration: none;
     }
-
     .back-link:hover { color: var(--accent-dark); }
-
     main {
       width: min(1180px, calc(100% - 40px));
       margin: 38px auto 64px;
     }
-
     .product {
       display: grid;
       grid-template-columns: minmax(0, 1.05fr) minmax(340px, .95fr);
@@ -66,7 +58,6 @@
       border-radius: 28px;
       box-shadow: 0 22px 60px rgba(48, 54, 43, .08);
     }
-
     .product-visual {
       min-height: 560px;
       display: grid;
@@ -75,7 +66,6 @@
       background: radial-gradient(ellipse at 50% 42%, #fff 0, #e9eee7 57%, #dce5dc 100%);
       border-radius: 22px;
     }
-
     .product-visual img {
       display: block;
       width: min(92%, 470px);
@@ -83,9 +73,7 @@
       object-fit: contain;
       filter: drop-shadow(0 24px 24px rgba(37, 49, 39, .2));
     }
-
     .details { max-width: 470px; }
-
     .eyebrow {
       margin: 0 0 12px;
       color: var(--accent-dark);
@@ -94,43 +82,36 @@
       letter-spacing: .16em;
       text-transform: uppercase;
     }
-
     h1 {
       margin: 0;
       font-size: clamp(2.8rem, 5vw, 4.2rem);
       line-height: .98;
       letter-spacing: -.065em;
     }
-
     .subtitle {
       margin: 12px 0 0;
       color: var(--muted);
       font-size: 1.05rem;
     }
-
     .description {
       margin: 20px 0 0;
       color: var(--muted);
       font-size: .95rem;
       line-height: 1.7;
     }
-
     .price-row {
       display: flex;
       align-items: baseline;
       gap: 10px;
       margin: 24px 0 0;
     }
-
     .price {
       font-size: 2rem;
       font-weight: 800;
       letter-spacing: -.04em;
     }
-
     .tax-note { color: var(--muted); font-size: .82rem; }
     .option-group { margin-top: 22px; }
-
     .option-heading {
       display: flex;
       justify-content: space-between;
@@ -139,15 +120,26 @@
       font-size: .88rem;
       font-weight: 700;
     }
-
-    .option-heading span:last-child { color: var(--muted); font-weight: 400; }
-
+    .option-heading span:last-child {
+      color: var(--muted);
+      font-weight: 400;
+    }
+    select,
+    input[type="number"] {
+      width: 100%;
+      min-height: 50px;
+      padding: 11px 12px;
+      color: var(--ink);
+      font: inherit;
+      border: 1px solid #d5d5cb;
+      border-radius: 10px;
+      background: white;
+    }
     .color-options {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 8px;
     }
-
     .color-option {
       min-height: 48px;
       display: flex;
@@ -162,13 +154,11 @@
       border-radius: 10px;
       cursor: pointer;
     }
-
     .color-option:has(input:checked) {
       color: var(--accent-dark);
       border-color: var(--accent);
       background: #f2f7f1;
     }
-
     .color-option input {
       width: 1px;
       height: 1px;
@@ -176,7 +166,6 @@
       position: absolute;
       opacity: 0;
     }
-
     .swatch {
       width: 14px;
       height: 14px;
@@ -184,7 +173,6 @@
       border: 1px solid rgba(0, 0, 0, .15);
       border-radius: 50%;
     }
-
     .purchase-row {
       display: grid;
       grid-template-columns: 104px 1fr;
@@ -192,25 +180,12 @@
       align-items: end;
       margin-top: 24px;
     }
-
     .quantity-field label {
       display: block;
       margin-bottom: 9px;
       font-size: .88rem;
       font-weight: 700;
     }
-
-    input[type="number"] {
-      width: 100%;
-      min-height: 50px;
-      padding: 11px 12px;
-      color: var(--ink);
-      font: inherit;
-      border: 1px solid #d5d5cb;
-      border-radius: 10px;
-      background: white;
-    }
-
     button {
       min-height: 50px;
       padding: 13px 20px;
@@ -222,9 +197,10 @@
       cursor: pointer;
       transition: background 160ms ease, transform 160ms ease;
     }
-
-    button:hover { background: var(--accent-dark); transform: translateY(-1px); }
-
+    button:hover {
+      background: var(--accent-dark);
+      transform: translateY(-1px);
+    }
     input:focus,
     button:focus-visible,
     a:focus-visible,
@@ -232,7 +208,6 @@
       outline: 3px solid rgba(82, 116, 95, .22);
       outline-offset: 2px;
     }
-
     .summary {
       display: flex;
       justify-content: space-between;
@@ -243,23 +218,19 @@
       border-top: 1px solid var(--line);
       font-size: .9rem;
     }
-
     .summary strong { color: var(--ink); }
-
     .delivery {
       margin: 20px 0 0;
       color: var(--accent-dark);
       font-size: .84rem;
       line-height: 1.7;
     }
-
     #formMessage {
       min-height: 1.25em;
       margin: 12px 0 0;
       color: #a32626;
       font-size: .88rem;
     }
-
     @media (max-width: 800px) {
       header { padding: 16px 5%; }
       main { width: min(100% - 28px, 680px); margin: 22px auto 40px; }
@@ -268,7 +239,6 @@
       .product-visual img { max-height: 370px; }
       .details { max-width: none; }
     }
-
     @media (max-width: 440px) {
       .product-visual { min-height: 310px; }
       .product-visual img { max-height: 290px; }
@@ -296,14 +266,26 @@
         <h1 id="product-title">Motorola Edge 50</h1>
         <p class="subtitle">A little more edge in every day.</p>
         <p class="description">
-          Get a clean, comfortable everyday phone with a vivid display, a versatile
-          camera and a slim design. Choose a finish and quantity to continue.
+          Get a clean, comfortable everyday phone with a vivid display, versatile
+          camera and slim design. Choose a finish and quantity to continue.
         </p>
 
         <form id="purchaseForm">
           <div class="price-row">
-            <span class="price">₹27,999</span>
-            <span class="tax-note">one-time purchase</span>
+            <span class="price" id="unitPrice">₹27,999</span>
+            <span class="tax-note">incl. all taxes</span>
+          </div>
+
+          <div class="option-group">
+            <label class="option-heading" for="storage">
+              <span>Storage</span>
+              <span>Choose your configuration</span>
+            </label>
+            <select id="storage" name="storage">
+              <option value="27999" data-label="12GB RAM + 256GB">12GB RAM + 256GB - ₹27,999</option>
+              <option value="34999" data-label="6GB RAM + 128GB">6GB RAM + 128GB - ₹34,999</option>
+              <option value="39999" data-label="16GB RAM + 512GB">16GB RAM + 512GB - ₹39,999</option>
+            </select>
           </div>
 
           <fieldset class="option-group" style="border: 0; padding: 0;">
@@ -326,23 +308,13 @@
               </label>
             </div>
           </fieldset>
-          <div class="option-group">
-           
-            <label class="option-heading" for="storage">
-              <span>Storage</span>
-              <span>Choose your configuration</span>
-            </label>
-            <select id="storage" name="storage">
-              <option value="799" data-label="12GB RAM + 256GB">12GB RAM + 256GB -₹27,999</option>
-              <option value="799" data-label="12GB RAM + 256GB">6GB RAM + 128GB - ₹34,999</option>
-              <option value="799" data-label="12GB RAM + 256GB">16GB RAM + 512GB - ₹39,999</option>
 
           <div class="purchase-row">
             <div class="quantity-field">
               <label for="quantity">Quantity</label>
               <input id="quantity" name="quantity" type="number" min="1" max="5" value="1" inputmode="numeric" required>
             </div>
-            <button type="submit">buy now</button>
+            <button type="submit">Buy now</button>
           </div>
           <p id="formMessage" role="alert" aria-live="polite"></p>
         </form>
@@ -351,7 +323,10 @@
           <span>Order total</span>
           <strong id="total">₹27,999</strong>
         </div>
-        <p class="delivery">✓ Free delivery · Secure checkout<br>✓ Easy returns · 1-year store warranty</p>
+        <p class="delivery">
+          &#10003; Free delivery · Secure checkout<br>
+          &#10003; Easy returns · 1-year store warranty
+        </p>
       </div>
     </section>
   </main>
@@ -359,22 +334,27 @@
   <script src="store-api.js"></script>
   <script>
     const form = document.getElementById("purchaseForm");
+    const storage = document.getElementById("storage");
     const quantity = document.getElementById("quantity");
+    const unitPrice = document.getElementById("unitPrice");
     const total = document.getElementById("total");
     const selectedColor = document.getElementById("selectedColor");
     const formMessage = document.getElementById("formMessage");
-    const unitPrice = 649;
 
     function formatPrice(value) {
-      return `$${value.toLocaleString("en-US")}`;
+      return `₹${value.toLocaleString("en-IN")}`;
     }
 
     function updateTotal() {
+      const price = Number(storage.value);
       const count = Math.min(5, Math.max(1, Number(quantity.value) || 1));
-      total.textContent = formatPrice(unitPrice * count);
-      selectedColor.textContent = form.querySelector('input[name="color"]:checked').value;
+      unitPrice.textContent = formatPrice(price);
+      total.textContent = formatPrice(price * count);
+      selectedColor.textContent =
+        form.querySelector('input[name="color"]:checked').value;
     }
 
+    storage.addEventListener("change", updateTotal);
     quantity.addEventListener("input", updateTotal);
     form.querySelectorAll('input[name="color"]').forEach((option) => {
       option.addEventListener("change", updateTotal);
@@ -391,19 +371,22 @@
         return;
       }
 
+      const price = Number(storage.value);
       const product = {
         name: "Motorola Edge 50",
+        storage: storage.options[storage.selectedIndex].dataset.label,
         color: form.querySelector('input[name="color"]:checked').value,
         quantity: count,
-        unitPrice,
-        amount: unitPrice * count
+        unitPrice: price,
+        amount: price * count
       };
 
       try {
         StoreAPI.saveCheckout({ product });
         window.location.href = "adddress page.html";
       } catch (error) {
-        formMessage.textContent = "We couldn't save your order. Please try again.";
+        formMessage.textContent =
+          "We couldn't save your order. Please try again.";
       }
     });
 

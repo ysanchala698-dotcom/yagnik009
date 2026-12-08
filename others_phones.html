@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Phones - Yagnik Mobile</title>
+  <style>
+    :root { --ink:#17171a; --muted:#6d6d73; --line:#e5e5e8; --wash:#f5f5f7; --blue:#0071e3; }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--ink); font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; background:#fff; }
+    nav { max-width:1180px; height:68px; margin:auto; padding:0 24px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--line); }
+    .brand { color:var(--ink); font-size:17px; font-weight:800; text-decoration:none; }
+    .cart-link { color:#fff; border-radius:999px; background:var(--ink); padding:11px 16px; font-size:13px; font-weight:800; text-decoration:none; }
+    main { max-width:1180px; margin:auto; padding:58px 24px 90px; }
+    h1 { margin:0; font-size:clamp(38px,6vw,62px); letter-spacing:-.06em; }
+    .heading p { color:var(--muted); }
+    .product-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px; margin-top:28px; }
+    .product-card { overflow:hidden; border:1px solid var(--line); border-radius:20px; background:#fff; transition:.22s ease; }
+    .product-card:hover { transform:translateY(-5px); box-shadow:0 18px 45px rgba(20,20,25,.09); }
+    .product-image { height:270px; display:grid; place-items:center; background:var(--wash); }
+    .product-image img { width:82%; height:82%; object-fit:contain; }
+    .phone-art { width:108px; height:210px; display:grid; place-items:end center; padding-bottom:20px; border:7px solid #25262b; border-radius:22px; background:linear-gradient(145deg,#edf6ff,#91bce2 55%,#47769f); box-shadow:0 18px 24px rgba(42,43,46,.16); color:#fff; font-size:10px; font-weight:800; }
+    .phone-art.vivo { background:linear-gradient(145deg,#fff0f8,#f3a8ce 55%,#bb4d82); }
+    .phone-art.realme { background:linear-gradient(145deg,#fff7df,#f1c76d 55%,#a87a25); }
+    .phone-art.redmi { background:linear-gradient(145deg,#fff1ec,#f0a18d 55%,#9f5545); }
+    .product-info { padding:18px; }
+    .brand-name { color:var(--muted); font-size:11px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; }
+    .product-name { min-height:44px; margin:7px 0 4px; font-size:18px; }
+    .product-price { margin:0 0 15px; font-size:15px; font-weight:800; }
+    .product-actions { display:grid; grid-template-columns:1fr 42px; gap:8px; }
+    .details-button,.add-button { height:42px; display:grid; place-items:center; border-radius:11px; font-size:13px; font-weight:800; }
+    .details-button { color:var(--ink); border:1px solid var(--line); text-decoration:none; }
+    .add-button { color:#fff; border:0; background:var(--ink); cursor:pointer; }
+    .add-button:hover { background:var(--blue); }
+    .toast { position:fixed; left:50%; bottom:24px; z-index:30; padding:13px 18px; color:#fff; border-radius:999px; background:var(--ink); font-size:13px; font-weight:700; opacity:0; transform:translate(-50%,20px); transition:.25s; }
+    .toast.show { opacity:1; transform:translate(-50%,0); }
+    @media(max-width:980px){ .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));} }
+    @media(max-width:620px){ nav{padding:0 16px;} main{padding:40px 12px 60px;} .product-grid{gap:10px;} .product-image{height:180px;} .product-info{padding:13px;} .product-name{min-height:40px;font-size:14px;} }
+  </style>
+</head>
+<body>
+  <nav aria-label="Primary navigation">
+    <a class="brand" href="index.html">Yagnik Mobile</a>
+    <a class="cart-link" href="payment.html">Cart (<span id="cartCount">0</span>)</a>
+  </nav>
+  <main>
+    <header class="heading"><h1>More options</h1><p>Browse phones from every brand.</p></header>
+    <div class="product-grid">
+      <article class="product-card"><div class="product-image"><img src="image/i phone 18 pro max.png" alt="iPhone 18 Pro Max"></div><div class="product-info"><div class="brand-name">Apple</div><h2 class="product-name">iPhone 18 Pro Max</h2><p class="product-price">From ₹1,29,900</p><div class="product-actions"><a class="details-button" href="i phone 18 pro max.html">View details</a><button class="add-button" data-product="iPhone 18 Pro Max">+</button></div></div></article>
+      <article class="product-card"><div class="product-image"><img src="image/i phone  17 pro.png" alt="iPhone 17 Pro"></div><div class="product-info"><div class="brand-name">Apple</div><h2 class="product-name">iPhone 17 Pro</h2><p class="product-price">From ₹1,19,000</p><div class="product-actions"><a class="details-button" href="iphone17pro.html">View details</a><button class="add-button" data-product="iPhone 17 Pro">+</button></div></div></article>
+      <article class="product-card"><div class="product-image"><img src="image/google pixel 8.png" alt="Google Pixel 8"></div><div class="product-info"><div class="brand-name">Google</div><h2 class="product-name">Google Pixel 8</h2><p class="product-price">From ₹75,999</p><div class="product-actions"><a class="details-button" href="googlepixel8.html">View details</a><button class="add-button" data-product="Google Pixel 8">+</button></div></div></article>
+      <article class="product-card"><div class="product-image"><img src="image/semsung galaxy s25.png" alt="Samsung Galaxy S25"></div><div class="product-info"><div class="brand-name">Samsung</div><h2 class="product-name">Galaxy S25 Ultra</h2><p class="product-price">From ₹80,999</p><div class="product-actions"><a class="details-button" href="semsungpurchase.html">View details</a><button class="add-button" data-product="Samsung Galaxy S25">+</button></div></div></article>
+      <article class="product-card"><div class="product-image"><img src="image/one plus 12.png" alt="OnePlus 12"></div><div class="product-info"><div class="brand-name">OnePlus</div><h2 class="product-name">OnePlus 12</h2><p class="product-price">From ₹64,999</p><div class="product-actions"><a class="details-button" href="one plus 12.html">View details</a><button class="add-button" data-product="OnePlus 12">+</button></div></div></article>
+      <article class="product-card"><div class="product-image"><img src="image/motorola edge 50.png" alt="Motorola Edge 50"></div><div class="product-info"><div class="brand-name">Motorola</div><h2 class="product-name">Motorola Edge 50</h2><p class="product-price">From ₹27,999</p><div class="product-actions"><a class="details-button" href="motorola edge 50.html">View details</a><button class="add-button" data-product="Motorola Edge 50">+</button></div></div></article>
+      <article class="product-card"><div class="product-image"><img src="image/xiomi 14.png" alt="Xiaomi 14"></div><div class="product-info"><div class="brand-name">Xiaomi</div><h2 class="product-name">Xiaomi 14</h2><p class="product-price">From ₹69,999</p><div class="product-actions"><a class="details-button" href="xiaomi14.html">View details</a><button class="add-button" data-product="Xiaomi 14">+</button></div></div></article>
+      <article class="product-card"><div class="product-image"><img src="image/infinit 50x.png" alt="Infinix 50X"></div><div class="product-info"><div class="brand-name">Infinix</div><h2 class="product-name">Infinix 50X</h2><p class="product-price">From ₹19,999</p><div class="product-actions"><a class="details-button" href="infinix 50x.html">View details</a><button class="add-button" data-product="Infinix 50X">+</button></div></div></article>
+      <article class="product-card"><div class="product-image"><img src="image/Oppo Reno 12.png" alt="Oppo Reno 12"></div><div class="product-info"><div class="brand-name">Oppo</div><h2 class="product-name">Oppo Reno 12</h2><p class="product-price">From ₹44,999</p><div class="product-actions"><a class="details-button" href="oppo reno 12.html">View details</a><button class="add-button" data-product="Oppo Reno 12">+</button></div></div></article>
+      <article class="product-card"><div class="product-image"><img src="image/vivo v40 more colours.png" alt="Vivo V40"></div><div class="product-info"><div class="brand-name">Vivo</div><h2 class="product-name">Vivo V40</h2><p class="product-price">From ₹34,999</p><div class="product-actions"><a class="details-button" href="vivo v40.html">View details</a><button class="add-button" data-product="Vivo V40">+</button></div></div></article>
+      <article class="product-card"><div class="product-image"><img src="image/realmi 12 pro.png">realme</div></div><div class="product-info"><div class="brand-name">Realme</div><h2 class="product-name">Realme 12 Pro</h2><p class="product-price">From ₹14,999</p><div class="product-actions"><a class="details-button" href="realmi 12 pro.html">View details</a><button class="add-button" data-product="Realme 12 Pro">+</button></div></div></article>
+      <article class="product-card"><div class="product-image"><img src="image/redmi 17c.png" alt="Redmi 17C">Redmi</div></div><div class="product-info"><div class="brand-name">Redmi</div><h2 class="product-name">Redmi 17C</h2><p class="product-price">From ₹20,999</p><div class="product-actions"><a class="details-button" href="redmi 17c.html">View details</a><button class="add-button" data-product="Redmi 17C">+</button></div></div></article>
+    </div>
+  </main>
+  <div class="toast" id="toast"></div>
+  <script>
+    const cartCount=document.getElementById("cartCount"), toast=document.getElementById("toast");
+    let count=Number(localStorage.getItem("yagnik-cart-count")||0);
+    cartCount.textContent=count;
+    document.querySelectorAll(".add-button").forEach(button=>button.addEventListener("click",()=>{
+      count++; cartCount.textContent=count; localStorage.setItem("yagnik-cart-count",String(count));
+      toast.textContent=`${button.dataset.product} added to cart`; toast.classList.add("show");
+      clearTimeout(window.yagnikToastTimer); window.yagnikToastTimer=setTimeout(()=>toast.classList.remove("show"),2200);
+    }));
+  </script>
+</body>
+</html>
